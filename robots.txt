@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mvees2.vercel.app/sitemap.xml

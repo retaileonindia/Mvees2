@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop · MVees</title>
+<meta name="description" content="Shop the MVees collection: skincare essentials and Ayurvedic rituals, made in India.">
+<link rel="canonical" href="https://mvees2.vercel.app/shop">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MVees"><meta property="og:title" content="Shop · MVees"><meta property="og:description" content="Shop the MVees collection: skincare essentials and Ayurvedic rituals, made in India."><meta property="og:image" content="https://mvees2.vercel.app/img/img02.webp">
+<meta name="theme-color" content="#0B0B0A">
+<link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body data-solid="1">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap in">
+  <nav aria-label="Main"><a href="/shop" aria-current="page">Shop</a><a href="/shop?c=skin">Skincare</a><a href="/ayurveda">Ayurveda</a><a href="/about">Our story</a></nav>
+  <button class="ibtn menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+  <a class="logo" href="/" aria-label="MVees home">MVees</a>
+  <div class="tools">
+    <button class="ibtn" type="button" data-open="search" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span class="t">Search</span></button>
+    <button class="ibtn" type="button" data-open="bag" aria-label="Bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="t">Bag</span><span class="count" aria-label="items in bag"></span></button>
+  </div>
+</div></header>
+<nav class="mnav" aria-label="Mobile"><a href="/shop" aria-current="page">Shop</a><a href="/shop?c=skin">Skincare</a><a href="/ayurveda">Ayurveda</a><a href="/about">Our story</a><a href="/bag">Bag</a></nav>
+<div class="scrim" id="scrim"></div>
+<div class="search" id="search" role="dialog" aria-label="Search"><div class="wrap" style="padding:0">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><label class="small" for="q">Search the collection</label><button class="link" type="button" data-close>Close</button></div>
+  <input id="q" type="search" placeholder="Sunscreen, serum, rose…" autocomplete="off"><div class="results"></div>
+</div></div>
+<aside class="drawer" id="drawer" aria-label="Bag" aria-hidden="true">
+  <div class="hd"><h2>Your bag</h2><button class="link" type="button" data-close>Close</button></div>
+  <div class="bd"></div>
+  <div class="ft"><div class="row"><span>Subtotal</span><span class="sub"></span></div><p class="small" style="margin:0 0 16px">Taxes included. Shipping calculated at checkout.</p><a class="btn block" href="/bag">Checkout</a></div>
+</aside>
+<main id="main">
+
+<section class="phead"><div class="wrap">
+  <p class="crumb"><a href="/">Home</a> · Shop</p>
+  <h1>The collection</h1>
+  <p class="lede" style="margin-top:20px">Four skincare essentials and six Ayurvedic rituals. Every product is made in India.</p>
+</div></section>
+<section style="padding-bottom:120px"><div class="wrap">
+  <div class="filters">
+    <div class="chips" role="group" aria-label="Category"><button class="chip" type="button" data-cat="all" aria-pressed="true">All</button><button class="chip" type="button" data-cat="skin" aria-pressed="false">Skincare</button><button class="chip" type="button" data-cat="ayur" aria-pressed="false">Ayurveda</button></div>
+    <div style="display:flex;gap:16px;align-items:center"><span class="small" id="shop-count" aria-live="polite">10 products</span><label class="sr" for="sort">Sort</label><select id="sort"><option value="ours">Our selection</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select></div>
+  </div>
+  <div class="grid" id="shop-grid"><article class="card rv" data-id="su">
+  <a href="/products/hybrid-sunscreen" style="position:relative;display:block"><div class="pic"><img src="/img/img02.webp" alt="Hybrid Sunscreen" loading="lazy" width="1200" height="1200"></div></a>
+  <div class="meta"><h3><a href="/products/hybrid-sunscreen" style="text-decoration:none">Hybrid Sunscreen</a></h3><span class="price">₹799</span></div>
+  <p class="one">SPF 50 · PA++++ · sunscreen and moisturiser in one</p>
+  <button class="link add" type="button" data-add="su">Add to bag</button>
+</article><article class="card rv" data-id="cl">
+  <a href="/products/gel-cleanser" style="position:relative;display:block"><div class="pic"><img src="/img/img03.webp" alt="Gentle Barrier Gel Cleanser" loading="lazy" width="1200" height="1200"></div></a>
+  <div class="meta"><h3><a href="/products/gel-cleanser" style="text-decoration:none">Gentle Barrier Gel Cleanser</a></h3><span class="price">₹449</span></div>
+  <p class="one">A soft gel that cleanses without tightness</p>
+  <button class="link add" type="button" data-add="cl">Add to bag</button>
+</article><article class="card rv" data-id="ni">
+  <a href="/products/niacinamide-serum" style="position:relative;display:block"><div class="pic"><img src="/img/img04.webp" alt="Niacinamide Anti-Stress Neuro Serum" loading="lazy" width="1200" height="1200"></div></a>
+  <div class="meta"><h3><a href="/products/niacinamide-serum" style="text-decoration:none">Niacinamide Anti-Stress Neuro Serum</a></h3><span class="price">₹649</span></div>
+  <p class="one">Calms, balances and refines</p>
+  <button class="link add" type="button" data-add="ni">Add to bag</button>
+</article><article class="card rv" data-id="gl">
+  <a href="/products/glutathione-serum" style="position:relative;display:block"><span class="tag">New</span><div class="pic"><img src="/img/img05.webp" alt="Glutathione Brightening Serum" loading="lazy" width="1200" height="1200"></div></a>
+  <div class="meta"><h3><a href="/products/glutathione-serum" style="text-decoration:none">Glutathione Brightening Serum</a></h3><span class="price">₹699</span></div>
+  <p class="one">For brightness and an even tone</p>
+  <button class="link add" type="button" data-add="gl">Add to bag</button>
+</article><article class="card rv" data-id="fw">
+  <a href="/products/kumkumadi-face-wash" style="position:relative;display:block"><div class="ph" style="aspect-ratio:4/5"><span>Kumkumadi Face Wash<br>photograph to come</span></div></a>
+  <div class="meta"><h3><a href="/products/kumkumadi-face-wash" style="text-decoration:none">Kumkumadi Face Wash</a></h3><span class="price">₹299</span></div>
+  <p class="one">A golden, gentle daily wash</p>
+  <button class="link add" type="button" data-add="fw">Add to bag</button>
+</article><article class="card rv" data-id="oil">
+  <a href="/products/kumkumadi-oil" style="position:relative;display:block"><div class="ph" style="aspect-ratio:4/5"><span>Kumkumadi Oil<br>photograph to come</span></div></a>
+  <div class="meta"><h3><a href="/products/kumkumadi-oil" style="text-decoration:none">Kumkumadi Oil</a></h3><span class="price">₹599</span></div>
+  <p class="one">A traditional radiance oil for the night</p>
+  <button class="link add" type="button" data-add="oil">Add to bag</button>
+</article><article class="card rv" data-id="rose">
+  <a href="/products/rose-mist" style="position:relative;display:block"><div class="ph" style="aspect-ratio:4/5"><span>Rose Mist<br>photograph to come</span></div></a>
+  <div class="meta"><h3><a href="/products/rose-mist" style="text-decoration:none">Rose Mist</a></h3><span class="price">₹249</span></div>
+  <p class="one">A fresh rose veil, any time of day</p>
+  <button class="link add" type="button" data-add="rose">Add to bag</button>
+</article><article class="card rv" data-id="bw">
+  <a href="/products/body-wash" style="position:relative;display:block"><div class="ph" style="aspect-ratio:4/5"><span>Body Wash<br>photograph to come</span></div></a>
+  <div class="meta"><h3><a href="/products/body-wash" style="text-decoration:none">Body Wash</a></h3><span class="price">₹349</span></div>
+  <p class="one">Gentle daily cleansing for soft skin</p>
+  <button class="link add" type="button" data-add="bw">Add to bag</button>
+</article><article class="card rv" data-id="ms">
+  <a href="/products/magical-soap" style="position:relative;display:block"><div class="ph" style="aspect-ratio:4/5"><span>Magical Soap<br>photograph to come</span></div></a>
+  <div class="meta"><h3><a href="/products/magical-soap" style="text-decoration:none">Magical Soap</a></h3><span class="price">₹199</span></div>
+  <p class="one">For soft, clean and refreshed skin</p>
+  <button class="link add" type="button" data-add="ms">Add to bag</button>
+</article><article class="card rv" data-id="ds">
+  <a href="/products/derma-soap" style="position:relative;display:block"><div class="ph" style="aspect-ratio:4/5"><span>Derma Soap<br>photograph to come</span></div></a>
+  <div class="meta"><h3><a href="/products/derma-soap" style="text-decoration:none">Derma Soap</a></h3><span class="price">₹199</span></div>
+  <p class="one">For healthy, clear and balanced skin</p>
+  <button class="link add" type="button" data-add="ds">Add to bag</button>
+</article></div>
+</div></section>
+
+</main>
+<footer><div class="wrap">
+  <div class="cols">
+    <div><p class="small" style="max-width:320px">MVees makes a small, considered range of skincare and Ayurvedic rituals in India, for Indian skin and Indian sun.</p></div>
+    <div><h4>Shop</h4><ul><li><a href="/shop?c=skin">Skincare</a></li><li><a href="/ayurveda">Ayurveda</a></li><li><a href="/shop">All products</a></li></ul></div>
+    <div><h4>MVees</h4><ul><li><a href="/about">Our story</a></li><li><a href="/#ritual">The ritual</a></li><li><a href="/#find">Find your routine</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="/bag">Your bag</a></li><li><a href="/about#care">Shipping and returns</a></li><li><a href="/about#contact">Contact</a></li></ul></div>
+  </div>
+  <div class="mark" aria-hidden="true">MVees</div>
+  <div class="legal"><span>© 2026 MVees. Made in India.</span><span>Privacy · Terms</span></div>
+</div></footer>
+<script>window.MV_PRODUCTS={"su": {"id": "su", "slug": "hybrid-sunscreen", "name": "Hybrid Sunscreen", "cat": "skin", "price": 799, "size": "50 ml", "img": "/img/img02.webp", "one": "SPF 50 · PA++++ · sunscreen and moisturiser in one", "key": "Broad-spectrum UV filters in a moisturising base"}, "cl": {"id": "cl", "slug": "gel-cleanser", "name": "Gentle Barrier Gel Cleanser", "cat": "skin", "price": 449, "size": "50 ml", "img": "/img/img03.webp", "one": "A soft gel that cleanses without tightness", "key": "Barrier-friendly gel base"}, "ni": {"id": "ni", "slug": "niacinamide-serum", "name": "Niacinamide Anti-Stress Neuro Serum", "cat": "skin", "price": 649, "size": "30 ml", "img": "/img/img04.webp", "one": "Calms, balances and refines", "key": "Niacinamide (vitamin B3)"}, "gl": {"id": "gl", "slug": "glutathione-serum", "name": "Glutathione Brightening Serum", "cat": "skin", "price": 699, "size": "30 ml", "img": "/img/img05.webp", "one": "For brightness and an even tone", "key": "Glutathione"}, "fw": {"id": "fw", "slug": "kumkumadi-face-wash", "name": "Kumkumadi Face Wash", "cat": "ayur", "price": 299, "size": "", "img": "", "one": "A golden, gentle daily wash", "key": "Kumkumadi blend"}, "oil": {"id": "oil", "slug": "kumkumadi-oil", "name": "Kumkumadi Oil", "cat": "ayur", "price": 599, "size": "", "img": "", "one": "A traditional radiance oil for the night", "key": "Kumkumadi blend"}, "rose": {"id": "rose", "slug": "rose-mist", "name": "Rose Mist", "cat": "ayur", "price": 249, "size": "", "img": "", "one": "A fresh rose veil, any time of day", "key": "Rose"}, "bw": {"id": "bw", "slug": "body-wash", "name": "Body Wash", "cat": "ayur", "price": 349, "size": "", "img": "", "one": "Gentle daily cleansing for soft skin", "key": "Botanical extracts"}, "ms": {"id": "ms", "slug": "magical-soap", "name": "Magical Soap", "cat": "ayur", "price": 199, "size": "100 g", "img": "", "one": "For soft, clean and refreshed skin", "key": "Botanical blend"}, "ds": {"id": "ds", "slug": "derma-soap", "name": "Derma Soap", "cat": "ayur", "price": 199, "size": "100 g", "img": "", "one": "For healthy, clear and balanced skin", "key": "Botanical blend"}};</script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
