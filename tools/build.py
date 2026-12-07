@@ -71,6 +71,7 @@ def shell(title, desc, body, active='', path='/', extra_head='', solid=False):
 <link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/rich.css">
 {extra_head}
 </head>
 <body{' data-solid="1"' if solid else ''}>
@@ -98,7 +99,7 @@ def shell(title, desc, body, active='', path='/', extra_head='', solid=False):
 <main id="main">
 {body}
 </main>
-<footer><div class="wrap">
+<footer><div class="mandala" aria-hidden="true"><img src="/img/mandala.svg" alt="" loading="lazy"></div><div class="wrap">
   <div class="cols">
     <div><p class="small" style="max-width:320px">MVees makes a small, considered range of skincare and Ayurvedic rituals in India, for Indian skin and Indian sun.</p></div>
     <div><h4>Shop</h4><ul><li><a href="/shop?c=skin">Skincare</a></li><li><a href="/ayurveda">Ayurveda</a></li><li><a href="/shop">All products</a></li></ul></div>
@@ -109,7 +110,9 @@ def shell(title, desc, body, active='', path='/', extra_head='', solid=False):
   <div class="legal"><span>© 2026 MVees. Made in India.</span><span>Privacy · Terms</span></div>
 </div></footer>
 <script>window.MV_PRODUCTS={json.dumps({p['id']: dict(id=p['id'], slug=p['slug'], name=p['name'], cat=p['cat'], price=p['price'], size=p['size'], img=p['img'], one=p['one'], key=p['key']) for p in P}, ensure_ascii=False)};</script>
+<div id="veil" aria-hidden="true"></div>
 <script src="/assets/site.js" defer></script>
+<script src="/assets/rich.js" defer></script>
 </body>
 </html>
 '''
@@ -122,7 +125,7 @@ def pic(p, cls='pic', label=None):
 def card(p):
     tag = '<span class="tag">New</span>' if p['id'] == 'gl' else ''
     return f'''<article class="card rv" data-id="{p['id']}">
-  <a href="/products/{p['slug']}" style="position:relative;display:block">{tag}{pic(p)}</a>
+  <div class="pic-wrap" style="position:relative"><a href="/products/{p['slug']}" style="position:relative;display:block">{tag}{pic(p)}</a><button class="qa" type="button" data-add="{p['id']}">Quick add</button></div>
   <div class="meta"><h3><a href="/products/{p['slug']}" style="text-decoration:none">{e(p['name'])}</a></h3><span class="price">{inr(p['price'])}</span></div>
   <p class="one">{e(p['one'])}</p>
   <button class="link add" type="button" data-add="{p['id']}">Add to bag</button>
@@ -138,80 +141,130 @@ def write(path, s):
 skin = [BY[k] for k in ['su', 'cl', 'ni', 'gl']]
 def stepr(n, p, why, when):
     return f'<div class="step"><span class="n">{n}</span><h3><a href="/products/{p["slug"]}" style="text-decoration:none">{e(p["name"])}</a></h3><p>{why}</p><span class="when">{when}</span></div>'
+MAND = '<div class="mandala" aria-hidden="true"><img src="/img/mandala.svg" alt=""></div>'
+def gc(p, i):
+    return f'''<a class="gc" href="/products/{p['slug']}" data-id="{p['id']}">
+  <div class="im"><img src="{p['img']}" alt="{e(p['name'])}" loading="lazy" width="1200" height="1200" draggable="false"></div>
+  <button class="qa" type="button" data-add="{p['id']}">Quick add · {inr(p['price'])}</button>
+  <div class="cap"><div><h3>{e(p['name'])}</h3><p>{e(p['one'])}</p></div><span class="small">0{i}</span></div>
+</a>'''
+def lq(i, name, role, text, small, c, on=False):
+    return f'''<button type="button" class="lq{' on' if on else ''}" style="--c1:{c[0]};--c2:{c[1]};--c3:{c[2]}" aria-expanded="{'true' if on else 'false'}">
+  <span class="fluid" aria-hidden="true"></span><span class="grain" aria-hidden="true"></span>
+  <span class="no">0{i}</span><span class="vt">{name}</span>
+  <span class="tx"><span class="label">{role}</span><h3>{name}</h3><p>{text}</p><small>{small}</small></span>
+</button>'''
+def ch(side, k, title, text, i):
+    return f'<div class="ch {side}" data-ch="{i}"><span class="k">{k}</span><h3>{title}</h3><p>{text}</p></div>'
+def stepi(n, p, why, when):
+    im = f'<img src="{p["img"]}" alt="" loading="lazy">' if p['img'] else '<div class="ph" style="height:100%;border:0"><span>photograph to come</span></div>'
+    return f'<div class="step"><div class="ic">{im}</div><span class="n">{n}</span><h3><a href="/products/{p["slug"]}" style="text-decoration:none">{e(p["name"])}</a></h3><p>{why}</p><span class="when">{when}</span></div>'
+IC = {
+ 'ship': '<svg viewBox="0 0 32 32"><path d="M3 9h16v13H3zM19 13h6l4 5v4h-10"/><circle cx="9" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></svg>',
+ 'gift': '<svg viewBox="0 0 32 32"><path d="M5 13h22v5H5zM7 18h18v10H7zM16 13v15M16 13c-3-6-9-5-7-1 1 1 4 1 7 1zm0 0c3-6 9-5 7-1-1 1-4 1-7 1z"/></svg>',
+ 'leaf': '<svg viewBox="0 0 32 32"><path d="M6 26C6 12 14 6 27 5c0 13-6 21-20 21zM6 26l12-12"/></svg>',
+ 'talk': '<svg viewBox="0 0 32 32"><path d="M5 7h22v15H13l-6 5v-5H5z"/><path d="M10 13h12M10 17h8"/></svg>'}
 home = f'''
-<section class="hero"><div class="wrap g">
-  <div>
-    <p class="label rv">Hybrid Sunscreen · SPF 50 · PA++++</p>
-    <h1 class="rv d1">Made for the <em>Indian sun.</em></h1>
-    <p class="lede rv d2">A sunscreen and a moisturiser in one quiet step. Light enough for every day, considered enough for dhoop at its strongest.</p>
-    <div class="ctas rv d2"><a class="btn" href="/products/hybrid-sunscreen">Discover · {inr(799)}</a><a class="link" href="#find">Find your routine</a></div>
-    <div class="facts rv d2"><div><b>SPF 50</b><span>UVB protection</span></div><div><b>PA++++</b><span>Highest UVA grade</span></div><div><b>2 in 1</b><span>With moisturiser</span></div></div>
+<div id="intro" aria-hidden="true"><span class="w silver-text">MVees</span><span class="ln"></span></div>
+
+<section class="xhero" id="top">
+  <canvas class="motes" aria-hidden="true"></canvas>
+  {MAND}
+  <div class="wrap g">
+    <div>
+      <p class="label fadein">Hybrid Sunscreen · SPF 50 · PA++++</p>
+      <h1><span class="mask-line"><span>Made for the</span></span><span class="mask-line"><span><em class="silver-text">Indian sun.</em></span></span></h1>
+      <p class="lede fadein" style="margin:28px 0 36px;max-width:30em">A sunscreen and a moisturiser in one quiet step. Light enough for every day, considered enough for dhoop at its strongest.</p>
+      <div class="ctas fadein"><a class="btn" href="/products/hybrid-sunscreen">Discover · {inr(799)}</a><a class="link" href="#find">Find your routine</a></div>
+    </div>
+    <div class="xb" id="xb"><span class="floor" aria-hidden="true"></span><img src="/img/img01.webp" alt="MVees Hybrid Sunscreen, 50 ml" width="800" height="1966" fetchpriority="high" draggable="false"><span class="sweep" aria-hidden="true"></span></div>
   </div>
-  <div class="stage"><div class="halo" aria-hidden="true"></div><div class="ring" aria-hidden="true"></div>
-    <div class="bottle"><img src="/img/img01.webp" alt="MVees Hybrid Sunscreen, 50 ml" width="800" height="1966" fetchpriority="high"></div>
-    <span class="turn" aria-hidden="true"><i></i>Drag to turn<i></i></span></div>
-</div></section>
+  <span class="dragnote" aria-hidden="true">Drag to turn</span>
+  <span class="hint" aria-hidden="true">Scroll<i></i></span>
+</section>
 
-<section class="sec" id="collection" style="padding-top:40px"><div class="wrap">
-  <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:50px">
-    <div><p class="label">The skincare collection</p><h2 class="rv">Four essentials.<br>Nothing more.</h2></div>
-    <a class="link" href="/shop">View all products</a>
+<section class="story" id="story" aria-label="The Hybrid Sunscreen, in four parts">
+  <div class="pin">
+    <div class="glow-s" aria-hidden="true"></div><div class="glow-g" aria-hidden="true"></div>
+    {MAND}
+    <div class="sb"><img src="/img/img01.webp" alt="" width="800" height="1966" loading="lazy"><span class="sweep" aria-hidden="true"></span></div>
+    {ch('l', 'One', 'SPF 50', 'Broad protection from the burning rays of a long Indian afternoon.', 0)}
+    {ch('r', 'Two', 'PA<span class="pp">++++</span>', 'The highest grade of UVA protection, against the rays that age skin quietly.', 1)}
+    {ch('l', 'Three', 'Moisture, built in', 'A sunscreen and a moisturiser in one step, so the morning stays short.', 2)}
+    {ch('r', 'Four', 'Every single day', 'Light enough to forget you are wearing it. Cloudy days included.', 3)}
+    <div class="rail" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   </div>
-  <div class="grid">{''.join(card(p) for p in skin)}</div>
-</div></section>
+</section>
 
-<section class="sec" id="ritual" style="background:var(--coal)"><div class="wrap">
-  <p class="label">The ritual</p>
-  <h2 class="rv">Two and a half minutes,<br>morning and night.</h2>
-  <div class="tabs" role="tablist" data-tabs><button type="button" role="tab" data-tab="am" aria-selected="true">Morning</button><button type="button" role="tab" data-tab="pm" aria-selected="false">Evening</button></div>
-  <div class="steps" data-panel="am">{stepr('One', BY['cl'], 'Cleanse gently. Skin should feel soft afterwards, never tight.', '30 seconds')}{stepr('Two', BY['ni'], 'Two or three drops to calm and balance before the day begins.', '1 minute')}{stepr('Three', BY['su'], 'Protection and moisture in one step. Every morning, even when it is cloudy.', '1 minute')}</div>
-  <div class="steps" data-panel="pm" hidden>{stepr('One', BY['cl'], 'Remove the day: sunscreen, dust and the commute.', '30 seconds')}{stepr('Two', BY['gl'], 'An evening serum that works quietly while you sleep.', '1 minute')}{stepr('Three', BY['oil'], 'For a slower night, three drops of Kumkumadi oil pressed into the skin.', '1 minute')}</div>
-</div></section>
+<section class="sec" id="collection"><div class="wrap gal-head">
+    <div><p class="label">The skincare collection</p><h2 class="rv">Four essentials.<br><em>Nothing more.</em></h2></div>
+    <div class="gal-ctl"><button type="button" data-g="-1" aria-label="Previous">←</button><span class="ct" id="gct">01 / 04</span><button type="button" data-g="1" aria-label="Next">→</button></div>
+  </div>
+  <div class="hrail" id="hrail">{''.join(gc(p, i+1) for i, p in enumerate(skin))}
+    <a class="gc end" href="/shop"><div><p class="label">The full collection</p><h3 style="font-size:clamp(30px,3vw,44px);margin:12px 0 22px">Ten products,<br><em>one philosophy.</em></h3><span class="btn ghost">View all</span></div></a>
+  </div>
+</section>
 
-<section class="sec"><div class="wrap split">
-  <div class="pic rv"><img src="/img/img04.webp" alt="Niacinamide serum among water droplets" loading="lazy" width="1200" height="1200"></div>
-  <div>
-    <p class="label">What goes inside</p>
-    <h2 class="rv">Ingredients you can <em>read.</em></h2>
-    <p class="lede rv d1" style="margin:24px 0">Each formula is built around one hero ingredient, chosen for a single purpose. The full ingredient list is on every product page and every box.</p>
-    <ul class="small" style="list-style:none;padding:0;margin:0 0 30px;display:grid;gap:10px">
-      <li><b style="color:var(--bone);font-weight:500">Niacinamide</b> · calms and balances</li>
-      <li><b style="color:var(--bone);font-weight:500">Glutathione</b> · brightens and evens tone</li>
-      <li><b style="color:var(--bone);font-weight:500">Broad-spectrum filters</b> · SPF 50, PA++++</li>
-      <li><b style="color:var(--bone);font-weight:500">Kumkumadi</b> · a classic Ayurvedic radiance blend</li>
-    </ul>
-    <a class="btn ghost" href="/shop">Explore the formulas</a>
+<section class="sec" id="inside" style="padding-top:0"><div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px">
+    <div><p class="label">What goes inside</p><h2 class="rv">Ingredients you<br>can <em>read.</em></h2></div>
+    <p class="small" style="max-width:26em">One hero ingredient per formula, chosen for a single purpose. Open each to see what it does.</p>
+  </div>
+  <div class="liquids" data-liquids>
+    {lq(1, 'Niacinamide', 'Neuro Serum', 'Calms, balances and steadies skin that is stressed by heat, screens and late nights.', 'In the Niacinamide Anti-Stress Neuro Serum', ('rgba(150,190,210,.55)', 'rgba(70,110,140,.6)', 'rgba(210,225,230,.35)'), True)}
+    {lq(2, 'Glutathione', 'Brightening Serum', 'Brightens and evens tone over weeks of steady use, not overnight.', 'In the Glutathione Brightening Serum', ('rgba(232,200,140,.6)', 'rgba(170,120,60,.55)', 'rgba(250,235,200,.35)'))}
+    {lq(3, 'UV filters', 'Hybrid Sunscreen', 'Broad-spectrum filters for SPF 50 and PA++++, in a moisturising base.', 'In the Hybrid Sunscreen', ('rgba(220,220,215,.5)', 'rgba(140,140,135,.5)', 'rgba(255,255,250,.3)'))}
+    {lq(4, 'Kumkumadi', 'Ayurvedic blend', 'A classic radiance blend built around saffron, used in Ayurveda for centuries.', 'In the Kumkumadi Oil and Face Wash', ('rgba(220,140,50,.6)', 'rgba(150,50,30,.55)', 'rgba(240,190,100,.4)'))}
   </div>
 </div></section>
 
-<section style="padding-bottom:clamp(80px,11vw,150px)"><div class="wrap">
+<section class="sec rit2" id="ritual" data-mode="am">
+  <div class="stars" aria-hidden="true"></div><div class="sky" aria-hidden="true"></div>
+  <span class="clock" aria-hidden="true" id="rclock">7:00</span>
+  <div class="wrap">
+    <p class="label">The ritual</p>
+    <h2 class="rv">Two and a half minutes,<br><em>morning and night.</em></h2>
+    <div class="tabs" role="tablist" data-tabs><button type="button" role="tab" data-tab="am" aria-selected="true">Morning</button><button type="button" role="tab" data-tab="pm" aria-selected="false">Evening</button></div>
+    <div class="steps" data-panel="am">{stepi('One', BY['cl'], 'Cleanse gently. Skin should feel soft afterwards, never tight.', '30 seconds')}{stepi('Two', BY['ni'], 'Two or three drops to calm and balance before the day begins.', '1 minute')}{stepi('Three', BY['su'], 'Protection and moisture in one step. Every morning, even when it is cloudy.', '1 minute')}</div>
+    <div class="steps" data-panel="pm" hidden>{stepi('One', BY['cl'], 'Remove the day: sunscreen, dust and the commute.', '30 seconds')}{stepi('Two', BY['gl'], 'An evening serum that works quietly while you sleep.', '1 minute')}{stepi('Three', BY['oil'], 'For a slower night, three drops of Kumkumadi oil pressed into the skin.', '1 minute')}</div>
+  </div>
+</section>
+
+<section style="padding:clamp(70px,9vw,120px) 0"><div class="wrap">
   <div class="promise">
-    <div><h3>Complimentary shipping</h3><p>On orders above {inr(999)}, anywhere in India.</p></div>
-    <div><h3>A sample in every order</h3><p>Try something new with each delivery.</p></div>
-    <div><h3>Gift wrapping</h3><p>With a handwritten note, on request.</p></div>
-    <div><h3>Speak to us</h3><p>Questions about your skin, answered on WhatsApp.</p></div>
+    <div class="rv">{IC['ship']}<h3>Complimentary shipping</h3><p>On orders above {inr(999)}, anywhere in India.</p></div>
+    <div class="rv d1">{IC['leaf']}<h3>A sample in every order</h3><p>Try something new with each delivery.</p></div>
+    <div class="rv d2">{IC['gift']}<h3>Gift wrapping</h3><p>With a handwritten note, on request.</p></div>
+    <div class="rv d2">{IC['talk']}<h3>Speak to us</h3><p>Questions about your skin, answered on WhatsApp.</p></div>
   </div>
 </div></section>
 
 <section class="sec" id="find" style="padding-top:0"><div class="wrap">
-  <div style="text-align:center;margin-bottom:40px"><p class="label">Find your routine</p><h2 class="rv">Three questions.</h2></div>
-  <div class="quiz" id="quiz-box" aria-live="polite"><p class="small">The quiz needs JavaScript to run.</p></div>
-</div></section>
-
-<section class="sec ayur"><div class="wrap split rev">
-  <div class="ph rv" style="aspect-ratio:4/5"><span>Ayurvedic still life<br>photograph to come</span></div>
-  <div>
-    <p class="label">Also from MVees</p>
-    <h2 class="rv">The Ayurvedic <em>rituals.</em></h2>
-    <p class="lede rv d1" style="margin:24px 0 34px">Kumkumadi for the face, a rose mist for the afternoon, and gentle bars for face and body. A slower side of MVees.</p>
-    <a class="btn ghost" href="/ayurveda">Explore Ayurveda</a>
+  <div class="qsplit">
+    <div class="qi reveal-img"><img src="/img/img03.webp" alt="Gentle Barrier Gel Cleanser" loading="lazy"></div>
+    <div class="qside"><p class="label">Find your routine</p><h2 class="rv">Three questions.<br><em>One routine.</em></h2><div class="quiz" id="quiz-box" aria-live="polite"><p class="small">The quiz needs JavaScript to run.</p></div></div>
   </div>
 </div></section>
 
-<section class="sec"><div class="wrap note">
-  <p class="label">A note from us</p>
-  <p class="big rv">We wanted fewer steps, honest labels and packaging you would leave out on the shelf. So we made a small range that does each thing properly, and wrapped it in the mandala, an old symbol of balance.</p>
-  <p class="sig">The MVees team</p>
+<section class="sec ayur2" id="ayur">
+  <svg class="threads" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="saff" x1="0" x2="1"><stop offset="0" stop-color="#C9913F" stop-opacity="0"/><stop offset=".5" stop-color="#E8B86A"/><stop offset="1" stop-color="#C9913F" stop-opacity="0"/></linearGradient></defs>
+    <path d="M-50 620C300 480 520 700 820 520S1260 300 1500 380"/><path d="M-50 300C260 380 480 160 760 260S1200 520 1500 420"/><path d="M-50 720C380 640 600 560 900 640S1300 700 1500 600"/><path d="M-50 160C300 120 640 260 980 160S1340 80 1500 120"/></svg>
+  <div class="wrap">
+    <p class="label">Also from MVees</p>
+    <h2 class="big rv">Kumkumadi</h2>
+    <p class="lede rv d1" style="max-width:34em;margin-top:24px">The slower side of MVees. Saffron-led Kumkumadi for the face, a rose mist for the afternoon, and gentle bars for face and body.</p>
+    <div class="three">{''.join(f'<a class="rv" href="/products/{BY[k]["slug"]}"><div class="ph"><span>{e(BY[k]["name"])}<br>photograph to come</span></div><h3>{e(BY[k]["name"])}</h3><p class="small" style="margin:6px 0 0">{inr(BY[k]["price"])}</p></a>' for k in ['fw', 'oil', 'rose'])}</div>
+    <a class="btn ghost" href="/ayurveda">Explore all six rituals</a>
+  </div>
+</section>
+
+<section class="sec"><div class="wrap split">
+  <div class="pic reveal-img" style="aspect-ratio:4/5"><img src="/img/img05.webp" alt="Glutathione serum" loading="lazy" width="1200" height="1200" style="height:100%;object-fit:cover"></div>
+  <div class="note" style="text-align:left;margin:0">
+    <p class="label">A note from us</p>
+    <p class="big rv" style="font-size:clamp(28px,3vw,44px)">We wanted fewer steps, honest labels and packaging you would leave out on the shelf. So we made a small range that does each thing properly, and wrapped it in the mandala, an old symbol of balance.</p>
+    <p class="sig" style="text-align:left">The MVees team</p>
+  </div>
 </div></section>
 
 <section class="sec" style="padding-top:0"><div class="wrap news">
@@ -223,7 +276,7 @@ write('index.html', shell('MVees · Skincare made for the Indian sun', 'Hybrid S
 
 # ---------------- SHOP
 shop = f'''
-<section class="phead"><div class="wrap">
+<section class="phead lux"><div class="mandala" aria-hidden="true"><img src="/img/mandala.svg" alt=""></div><div class="wrap">
   <p class="crumb"><a href="/">Home</a> · Shop</p>
   <h1>The collection</h1>
   <p class="lede" style="margin-top:20px">Four skincare essentials and six Ayurvedic rituals. Every product is made in India.</p>
@@ -293,7 +346,7 @@ def rit(label, title, text, p, rev=False):
   <div><p class="label">{label}</p><h2 class="rv">{title}</h2><p class="lede rv d1" style="margin:22px 0 30px">{text}</p><a class="link" href="/products/{p['slug']}">Discover {e(p['name'])}</a></div>
 </div>'''
 ayb = f'''
-<section class="phead ayur"><div class="wrap">
+<section class="phead ayur lux"><div class="mandala" aria-hidden="true"><img src="/img/mandala.svg" alt=""></div><div class="wrap">
   <p class="crumb"><a href="/">Home</a> · Ayurveda</p>
   <h1>The Ayurvedic <em style="color:var(--saffron)">rituals.</em></h1>
   <p class="lede" style="margin-top:20px">Time-honoured ingredients, prepared for modern days. Kumkumadi, rose and botanical blends for face and body.</p>
@@ -312,7 +365,7 @@ write('ayurveda.html', shell('Ayurveda · MVees', 'Kumkumadi face wash and oil, 
 
 # ---------------- ABOUT
 ab = f'''
-<section class="phead"><div class="wrap">
+<section class="phead lux"><div class="mandala" aria-hidden="true"><img src="/img/mandala.svg" alt=""></div><div class="wrap">
   <p class="crumb"><a href="/">Home</a> · Our story</p>
   <h1>Fewer steps.<br><em>Better ones.</em></h1>
 </div></section>

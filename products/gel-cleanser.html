@@ -11,6 +11,7 @@
 <link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/rich.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Gentle Barrier Gel Cleanser", "brand": {"@type": "Brand", "name": "MVees"}, "description": "A soft, clear gel that lifts away oil, dust and sunscreen while respecting the skin barrier. Skin is left clean and comfortable, never tight.", "image": ["https://mvees2.vercel.app/img/img03.webp"], "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "449", "url": "https://mvees2.vercel.app/products/gel-cleanser"}}</script>
 </head>
 <body data-solid="1">
@@ -69,17 +70,17 @@
 <section class="sec"><div class="wrap">
   <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px"><h2>Pairs well with</h2><a class="link" href="/shop">View all</a></div>
   <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><article class="card rv" data-id="ni">
-  <a href="/products/niacinamide-serum" style="position:relative;display:block"><div class="pic"><img src="/img/img04.webp" alt="Niacinamide Anti-Stress Neuro Serum" loading="lazy" width="1200" height="1200"></div></a>
+  <div class="pic-wrap" style="position:relative"><a href="/products/niacinamide-serum" style="position:relative;display:block"><div class="pic"><img src="/img/img04.webp" alt="Niacinamide Anti-Stress Neuro Serum" loading="lazy" width="1200" height="1200"></div></a><button class="qa" type="button" data-add="ni">Quick add</button></div>
   <div class="meta"><h3><a href="/products/niacinamide-serum" style="text-decoration:none">Niacinamide Anti-Stress Neuro Serum</a></h3><span class="price">₹649</span></div>
   <p class="one">Calms, balances and refines</p>
   <button class="link add" type="button" data-add="ni">Add to bag</button>
 </article><article class="card rv" data-id="su">
-  <a href="/products/hybrid-sunscreen" style="position:relative;display:block"><div class="pic"><img src="/img/img02.webp" alt="Hybrid Sunscreen" loading="lazy" width="1200" height="1200"></div></a>
+  <div class="pic-wrap" style="position:relative"><a href="/products/hybrid-sunscreen" style="position:relative;display:block"><div class="pic"><img src="/img/img02.webp" alt="Hybrid Sunscreen" loading="lazy" width="1200" height="1200"></div></a><button class="qa" type="button" data-add="su">Quick add</button></div>
   <div class="meta"><h3><a href="/products/hybrid-sunscreen" style="text-decoration:none">Hybrid Sunscreen</a></h3><span class="price">₹799</span></div>
   <p class="one">SPF 50 · PA++++ · sunscreen and moisturiser in one</p>
   <button class="link add" type="button" data-add="su">Add to bag</button>
 </article><article class="card rv" data-id="gl">
-  <a href="/products/glutathione-serum" style="position:relative;display:block"><span class="tag">New</span><div class="pic"><img src="/img/img05.webp" alt="Glutathione Brightening Serum" loading="lazy" width="1200" height="1200"></div></a>
+  <div class="pic-wrap" style="position:relative"><a href="/products/glutathione-serum" style="position:relative;display:block"><span class="tag">New</span><div class="pic"><img src="/img/img05.webp" alt="Glutathione Brightening Serum" loading="lazy" width="1200" height="1200"></div></a><button class="qa" type="button" data-add="gl">Quick add</button></div>
   <div class="meta"><h3><a href="/products/glutathione-serum" style="text-decoration:none">Glutathione Brightening Serum</a></h3><span class="price">₹699</span></div>
   <p class="one">For brightness and an even tone</p>
   <button class="link add" type="button" data-add="gl">Add to bag</button>
@@ -87,7 +88,7 @@
 </div></section>
 
 </main>
-<footer><div class="wrap">
+<footer><div class="mandala" aria-hidden="true"><img src="/img/mandala.svg" alt="" loading="lazy"></div><div class="wrap">
   <div class="cols">
     <div><p class="small" style="max-width:320px">MVees makes a small, considered range of skincare and Ayurvedic rituals in India, for Indian skin and Indian sun.</p></div>
     <div><h4>Shop</h4><ul><li><a href="/shop?c=skin">Skincare</a></li><li><a href="/ayurveda">Ayurveda</a></li><li><a href="/shop">All products</a></li></ul></div>
@@ -98,6 +99,8 @@
   <div class="legal"><span>© 2026 MVees. Made in India.</span><span>Privacy · Terms</span></div>
 </div></footer>
 <script>window.MV_PRODUCTS={"su": {"id": "su", "slug": "hybrid-sunscreen", "name": "Hybrid Sunscreen", "cat": "skin", "price": 799, "size": "50 ml", "img": "/img/img02.webp", "one": "SPF 50 · PA++++ · sunscreen and moisturiser in one", "key": "Broad-spectrum UV filters in a moisturising base"}, "cl": {"id": "cl", "slug": "gel-cleanser", "name": "Gentle Barrier Gel Cleanser", "cat": "skin", "price": 449, "size": "50 ml", "img": "/img/img03.webp", "one": "A soft gel that cleanses without tightness", "key": "Barrier-friendly gel base"}, "ni": {"id": "ni", "slug": "niacinamide-serum", "name": "Niacinamide Anti-Stress Neuro Serum", "cat": "skin", "price": 649, "size": "30 ml", "img": "/img/img04.webp", "one": "Calms, balances and refines", "key": "Niacinamide (vitamin B3)"}, "gl": {"id": "gl", "slug": "glutathione-serum", "name": "Glutathione Brightening Serum", "cat": "skin", "price": 699, "size": "30 ml", "img": "/img/img05.webp", "one": "For brightness and an even tone", "key": "Glutathione"}, "fw": {"id": "fw", "slug": "kumkumadi-face-wash", "name": "Kumkumadi Face Wash", "cat": "ayur", "price": 299, "size": "", "img": "", "one": "A golden, gentle daily wash", "key": "Kumkumadi blend"}, "oil": {"id": "oil", "slug": "kumkumadi-oil", "name": "Kumkumadi Oil", "cat": "ayur", "price": 599, "size": "", "img": "", "one": "A traditional radiance oil for the night", "key": "Kumkumadi blend"}, "rose": {"id": "rose", "slug": "rose-mist", "name": "Rose Mist", "cat": "ayur", "price": 249, "size": "", "img": "", "one": "A fresh rose veil, any time of day", "key": "Rose"}, "bw": {"id": "bw", "slug": "body-wash", "name": "Body Wash", "cat": "ayur", "price": 349, "size": "", "img": "", "one": "Gentle daily cleansing for soft skin", "key": "Botanical extracts"}, "ms": {"id": "ms", "slug": "magical-soap", "name": "Magical Soap", "cat": "ayur", "price": 199, "size": "100 g", "img": "", "one": "For soft, clean and refreshed skin", "key": "Botanical blend"}, "ds": {"id": "ds", "slug": "derma-soap", "name": "Derma Soap", "cat": "ayur", "price": 199, "size": "100 g", "img": "", "one": "For healthy, clear and balanced skin", "key": "Botanical blend"}};</script>
+<div id="veil" aria-hidden="true"></div>
 <script src="/assets/site.js" defer></script>
+<script src="/assets/rich.js" defer></script>
 </body>
 </html>

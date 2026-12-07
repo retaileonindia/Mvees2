@@ -11,6 +11,7 @@
 <link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/rich.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Rose Mist", "brand": {"@type": "Brand", "name": "MVees"}, "description": "A light rose mist to refresh and hydrate the skin, morning, afternoon or before sleep.", "image": ["https://mvees2.vercel.app/img/img02.webp"], "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "249", "url": "https://mvees2.vercel.app/products/rose-mist"}}</script>
 </head>
 <body data-solid="1">
@@ -69,17 +70,17 @@
 <section class="sec"><div class="wrap">
   <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px"><h2>Pairs well with</h2><a class="link" href="/shop">View all</a></div>
   <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><article class="card rv" data-id="fw">
-  <a href="/products/kumkumadi-face-wash" style="position:relative;display:block"><div class="ph" style="aspect-ratio:4/5"><span>Kumkumadi Face Wash<br>photograph to come</span></div></a>
+  <div class="pic-wrap" style="position:relative"><a href="/products/kumkumadi-face-wash" style="position:relative;display:block"><div class="ph" style="aspect-ratio:4/5"><span>Kumkumadi Face Wash<br>photograph to come</span></div></a><button class="qa" type="button" data-add="fw">Quick add</button></div>
   <div class="meta"><h3><a href="/products/kumkumadi-face-wash" style="text-decoration:none">Kumkumadi Face Wash</a></h3><span class="price">₹299</span></div>
   <p class="one">A golden, gentle daily wash</p>
   <button class="link add" type="button" data-add="fw">Add to bag</button>
 </article><article class="card rv" data-id="oil">
-  <a href="/products/kumkumadi-oil" style="position:relative;display:block"><div class="ph" style="aspect-ratio:4/5"><span>Kumkumadi Oil<br>photograph to come</span></div></a>
+  <div class="pic-wrap" style="position:relative"><a href="/products/kumkumadi-oil" style="position:relative;display:block"><div class="ph" style="aspect-ratio:4/5"><span>Kumkumadi Oil<br>photograph to come</span></div></a><button class="qa" type="button" data-add="oil">Quick add</button></div>
   <div class="meta"><h3><a href="/products/kumkumadi-oil" style="text-decoration:none">Kumkumadi Oil</a></h3><span class="price">₹599</span></div>
   <p class="one">A traditional radiance oil for the night</p>
   <button class="link add" type="button" data-add="oil">Add to bag</button>
 </article><article class="card rv" data-id="bw">
-  <a href="/products/body-wash" style="position:relative;display:block"><div class="ph" style="aspect-ratio:4/5"><span>Body Wash<br>photograph to come</span></div></a>
+  <div class="pic-wrap" style="position:relative"><a href="/products/body-wash" style="position:relative;display:block"><div class="ph" style="aspect-ratio:4/5"><span>Body Wash<br>photograph to come</span></div></a><button class="qa" type="button" data-add="bw">Quick add</button></div>
   <div class="meta"><h3><a href="/products/body-wash" style="text-decoration:none">Body Wash</a></h3><span class="price">₹349</span></div>
   <p class="one">Gentle daily cleansing for soft skin</p>
   <button class="link add" type="button" data-add="bw">Add to bag</button>
@@ -87,7 +88,7 @@
 </div></section>
 
 </main>
-<footer><div class="wrap">
+<footer><div class="mandala" aria-hidden="true"><img src="/img/mandala.svg" alt="" loading="lazy"></div><div class="wrap">
   <div class="cols">
     <div><p class="small" style="max-width:320px">MVees makes a small, considered range of skincare and Ayurvedic rituals in India, for Indian skin and Indian sun.</p></div>
     <div><h4>Shop</h4><ul><li><a href="/shop?c=skin">Skincare</a></li><li><a href="/ayurveda">Ayurveda</a></li><li><a href="/shop">All products</a></li></ul></div>
@@ -98,6 +99,8 @@
   <div class="legal"><span>© 2026 MVees. Made in India.</span><span>Privacy · Terms</span></div>
 </div></footer>
 <script>window.MV_PRODUCTS={"su": {"id": "su", "slug": "hybrid-sunscreen", "name": "Hybrid Sunscreen", "cat": "skin", "price": 799, "size": "50 ml", "img": "/img/img02.webp", "one": "SPF 50 · PA++++ · sunscreen and moisturiser in one", "key": "Broad-spectrum UV filters in a moisturising base"}, "cl": {"id": "cl", "slug": "gel-cleanser", "name": "Gentle Barrier Gel Cleanser", "cat": "skin", "price": 449, "size": "50 ml", "img": "/img/img03.webp", "one": "A soft gel that cleanses without tightness", "key": "Barrier-friendly gel base"}, "ni": {"id": "ni", "slug": "niacinamide-serum", "name": "Niacinamide Anti-Stress Neuro Serum", "cat": "skin", "price": 649, "size": "30 ml", "img": "/img/img04.webp", "one": "Calms, balances and refines", "key": "Niacinamide (vitamin B3)"}, "gl": {"id": "gl", "slug": "glutathione-serum", "name": "Glutathione Brightening Serum", "cat": "skin", "price": 699, "size": "30 ml", "img": "/img/img05.webp", "one": "For brightness and an even tone", "key": "Glutathione"}, "fw": {"id": "fw", "slug": "kumkumadi-face-wash", "name": "Kumkumadi Face Wash", "cat": "ayur", "price": 299, "size": "", "img": "", "one": "A golden, gentle daily wash", "key": "Kumkumadi blend"}, "oil": {"id": "oil", "slug": "kumkumadi-oil", "name": "Kumkumadi Oil", "cat": "ayur", "price": 599, "size": "", "img": "", "one": "A traditional radiance oil for the night", "key": "Kumkumadi blend"}, "rose": {"id": "rose", "slug": "rose-mist", "name": "Rose Mist", "cat": "ayur", "price": 249, "size": "", "img": "", "one": "A fresh rose veil, any time of day", "key": "Rose"}, "bw": {"id": "bw", "slug": "body-wash", "name": "Body Wash", "cat": "ayur", "price": 349, "size": "", "img": "", "one": "Gentle daily cleansing for soft skin", "key": "Botanical extracts"}, "ms": {"id": "ms", "slug": "magical-soap", "name": "Magical Soap", "cat": "ayur", "price": 199, "size": "100 g", "img": "", "one": "For soft, clean and refreshed skin", "key": "Botanical blend"}, "ds": {"id": "ds", "slug": "derma-soap", "name": "Derma Soap", "cat": "ayur", "price": 199, "size": "100 g", "img": "", "one": "For healthy, clear and balanced skin", "key": "Botanical blend"}};</script>
+<div id="veil" aria-hidden="true"></div>
 <script src="/assets/site.js" defer></script>
+<script src="/assets/rich.js" defer></script>
 </body>
 </html>
